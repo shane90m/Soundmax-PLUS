@@ -1,341 +1,94 @@
-# SoundMax User Guide
+# Sonoir listening guide
 
-A complete guide to setting up and using SoundMax, your system-wide audio equalizer for macOS.
 
----
 
-## Table of Contents
+On **macOS 14.4 or later**, everything you need is in one download. The same installer works with Apple silicon and Intel Macs.
 
-1. [Quick Start](#quick-start)
-2. [Installation](#installation)
-3. [Initial Setup](#initial-setup)
-4. [Using the Equalizer](#using-the-equalizer)
-5. [Presets](#presets)
-6. [Per-Device Profiles](#per-device-profiles)
-7. [HDMI Volume Control](#hdmi-volume-control)
-8. [Tips & Best Practices](#tips--best-practices)
-9. [Troubleshooting](#troubleshooting)
-10. [FAQ](#faq)
+1. Open [Releases](https://github.com/shane90m/Sonoir/releases), download the **.dmg** under **Assets** and open it.
+2. Drag **Sonoir Beta** into **Applications**, then open it from there.
+3. Pause your music and choose your usual speakers or headphones. Start at a low volume. Click **Start processing** and allow access to system audio so Sonoir can adjust what you hear.
+4. Play a favourite track. Click the **S icon** near the clock to see what Sonoir is doing. Leave **Auto EQ** on and give the song time to build.
 
----
+> **Pause before quitting, stopping processing or switching speakers.** Sonoir’s volume and mute controls stop working when you quit, so playback can suddenly get louder.
 
-## Quick Start
+<details>
+<summary><strong>My Mac won’t open the app</strong></summary>
 
-1. Install BlackHole: `brew install blackhole-2ch`
-2. Set system output to "BlackHole 2ch" in System Settings → Sound
-3. Launch SoundMax from Applications
-4. Select your speakers/headphones as Output
-5. Click **Start**
-6. Adjust the EQ sliders to taste
+Apple hasn’t verified this beta. If your Mac says it can’t verify the developer and you trust this download, try opening the app once, then look in **System Settings → Privacy & Security** for **Open Anyway**. If you see a warning about malware or a damaged file, stop and let me know.
 
----
+</details>
 
-## Installation
+<details>
+<summary><strong>I’m using macOS 13 to 14.3</strong></summary>
 
-### Step 1: Install BlackHole Audio Driver
+These older versions need [BlackHole 2ch](https://github.com/ExistentialAudio/BlackHole) to pass sound from your Mac to Sonoir. Install it first. Allow microphone access for that connection, then choose **BlackHole 2ch** as the Sonoir input and your speakers or headphones as its output. Click **Start processing**.
 
-BlackHole is a free virtual audio driver that captures system audio for SoundMax to process.
+</details>
 
-**Using Homebrew (recommended):**
-```bash
-brew install blackhole-2ch
-```
+## What works with your music
 
-**Manual installation:**
-1. Download from [BlackHole Releases](https://github.com/ExistentialAudio/BlackHole/releases)
-2. Open the installer package
-3. Follow the installation prompts
-4. Restart your Mac if prompted
+**Apple Music** gives you the full experience. Play a few songs through in the Music app on your Mac, then replay the first. Sonoir remembers each recognised recording separately and uses what it learned on the next listen. It saves those details on your Mac without recording the audio.
 
-### Step 2: Install SoundMax
+**Spotify, YouTube and other apps** get the equaliser too. You’ll see **System audio** because this beta only remembers individual songs in Apple Music.
 
-1. Download `SoundMax-Installer.dmg` from the [Releases page](https://github.com/snap-sites/SoundMax/releases)
-2. Open the DMG file
-3. Drag **SoundMax** to the **Applications** folder
-4. Eject the DMG
+## Try it with a track you know inside out
 
-### Step 3: First Launch
+Play the same passage twice. Use the **switch at the top right** of Sonoir to turn the EQ off and back on. Keep the two versions as close in loudness as you can and leave **Auto EQ** on.
 
-1. Open SoundMax from Applications (or use Spotlight: ⌘+Space, type "SoundMax")
-2. If macOS blocks the app:
-   - Right-click SoundMax → **Open** → **Open**
-   - Or: System Settings → Privacy & Security → Click **Open Anyway**
-3. Grant microphone access when prompted (required to capture audio)
+- When the bass comes in, can you still hear the shape of the kick and follow the bass line separately?
+- When the chorus opens up, does the vocal hold its place? Do the drums still hit as hard?
+- At a quieter volume, does the track still have the warmth and detail you enjoy?
 
----
+<details>
+<summary><strong>Getting the best sound from your setup</strong></summary>
 
-## Initial Setup
+- Start with the defaults. Temporarily switch off any other EQ or bass boost so you can hear what Sonoir changes.
+- If your speakers plug into a monitor, your Mac may only see the display. Right-click the S icon and choose **Settings → Audio → Equipment → External speakers**.
+- If you produce or DJ, try a mix of your own on a familiar system. This beta is for listening. Switch it off before making final mix decisions or playing a live set.
 
-### Configure System Audio
+</details>
 
-1. Open **System Settings** → **Sound** → **Output**
-2. Select **BlackHole 2ch** as your output device
-3. Your system audio is now routed through BlackHole
+## Need a hand?
 
-> **Note:** You won't hear any sound until SoundMax is running and configured.
+<details>
+<summary><strong>Apple Music titles or artwork are missing</strong></summary>
 
-### Configure SoundMax
+Start the next song. If details are still missing, right-click the S icon and open **Settings → Accounts → Read Music details and artwork**. Allow access to Music when asked. Some tracks have no cover art available.
 
-1. Click the **slider icon** in your menu bar to open SoundMax
-2. **Input**: Should auto-select "BlackHole 2ch" (if not, select it manually)
-3. **Output**: Select your actual speakers or headphones:
-   - MacBook Speakers
-   - AirPods / AirPods Pro
-   - External speakers
-   - Audio interface (e.g., Scarlett 2i2)
-   - HDMI display speakers
-4. Click **Start**
-5. The status indicator turns **green** when audio is flowing
+</details>
 
-### Audio Signal Path
+<details>
+<summary><strong>My volume keys don’t work or the monitor responds slowly</strong></summary>
 
-```
-┌──────────────┐      ┌───────────┐      ┌──────────┐      ┌──────────────┐
-│  Your Apps   │  →   │ BlackHole │  →   │ SoundMax │  →   │   Speakers   │
-│  (Spotify,   │      │           │      │   (EQ)   │      │ (Your actual │
-│   YouTube)   │      │           │      │          │      │    output)   │
-└──────────────┘      └───────────┘      └──────────┘      └──────────────┘
-```
+Try the volume slider in Sonoir. If that works, enable **Settings → Audio → Use volume keys for this output**. Follow the permission prompt, then choose **Settings → Diagnostics → Retry volume keys**. If you use BetterDisplay, try turning off its volume shortcuts for that screen.
 
----
+</details>
 
-## Using the Equalizer
+<details>
+<summary><strong>There’s no sound after waking my Mac or switching headphones</strong></summary>
 
-### The 10 Frequency Bands
+Pause playback. Check that your Mac and Sonoir have the same speakers or headphones selected. Right-click the S icon, choose **Stop processing**, then **Start processing**. If you still hear nothing, quit Sonoir and reselect your usual output in **System Settings → Sound**.
 
-| Band | Frequency | Typical Use |
-|------|-----------|-------------|
-| 32 Hz | Sub-bass | Rumble, sub-woofer content |
-| 64 Hz | Bass | Kick drums, bass guitar fundamentals |
-| 125 Hz | Low-mid | Bass warmth, male vocals |
-| 250 Hz | Mid-bass | Muddiness area, body of instruments |
-| 500 Hz | Midrange | Vocal clarity, snare drum |
-| 1 kHz | Upper-mid | Vocal presence, guitar attack |
-| 2 kHz | Presence | Clarity, vocal intelligibility |
-| 4 kHz | Brilliance | Detail, consonants, hi-hat |
-| 8 kHz | Treble | Airiness, cymbal shimmer |
-| 16 kHz | Air | Sparkle, highest harmonics |
+</details>
 
-### Adjusting the EQ
+<details>
+<summary><strong>The bass feels too heavy or the drums lose their punch</strong></summary>
 
-- **Drag a slider UP** → Boost that frequency (orange, up to +12dB)
-- **Drag a slider DOWN** → Cut that frequency (blue, down to -12dB)
-- **Center position** → No change (0dB)
+Check **Settings → Audio → Equipment** first. Then try the same passage with **Settings → Personalisation → Adapt bass and warmth to each recording** switched off. If that helps, tell me which track you tried and what changed.
 
-### Enable/Disable
+</details>
 
-Use the toggle switch in the header to quickly bypass the EQ and hear your original audio.
+## What’s next
 
-### Reset
+I’m exploring a one-off listening test. You’d hear two versions of the same passage at the same volume and pick your favourite. A few choices could teach Sonoir how much warmth, bass and brightness you enjoy, without asking you to rate every song.
 
-Click the **Reset** button to return all bands to 0dB (flat response).
+## Tell me what you hear
 
----
+**Which version would you keep listening to, and why?** Tell me the track, the moment you noticed a difference and what you were listening on. A quick message like this is ideal.
 
-## Presets
+> “On my headphones, the bass felt fuller in the intro, but at 1:12 the kick lost its edge. I preferred the drop with Sonoir off.”
 
-### Built-in Presets
+If you hear no difference, that’s useful too. Message me directly or [leave feedback on GitHub](https://github.com/shane90m/Sonoir/issues/new). GitHub posts are public.
 
-SoundMax includes 7 professionally-tuned presets:
+Thanks for giving some of your favourite music a second listen with me.
 
-| Preset | Description |
-|--------|-------------|
-| **Flat** | No EQ applied (all bands at 0dB) |
-| **Bass Boost** | Enhanced low frequencies for more punch |
-| **Treble Boost** | Enhanced high frequencies for clarity |
-| **Vocal** | Optimized for speech and singing |
-| **Rock** | Classic rock sound with punchy mids |
-| **Electronic** | Enhanced bass and highs for EDM |
-| **Acoustic** | Natural sound for acoustic instruments |
-
-### Using Presets
-
-1. Click the preset dropdown menu
-2. Select a preset from "Built-in" or "Custom"
-3. The EQ adjusts instantly
-
-### Saving Custom Presets
-
-1. Adjust the EQ to your preferred settings
-2. Click the **+** button next to the preset menu
-3. Enter a name for your preset
-4. Click **Save**
-
-### Deleting Custom Presets
-
-1. Select the custom preset you want to delete
-2. Click the **trash icon** that appears
-3. The preset is removed and EQ resets to Flat
-
----
-
-## Per-Device Profiles
-
-SoundMax remembers your EQ settings for each output device. This is perfect if you use different audio equipment throughout the day.
-
-### How It Works
-
-When you select an output device:
-- **If a profile exists**: Your saved EQ and volume settings are automatically restored
-- **If no profile exists**: You'll see "No profile for [device name]"
-
-### Saving a Device Profile
-
-1. Select your output device
-2. Adjust the EQ sliders to your preference
-3. Click **Save Profile**
-4. A green checkmark confirms the profile is saved
-
-### Auto-Save
-
-Once you've saved a profile, any further EQ adjustments are **automatically saved** to that device's profile. No need to click Save again.
-
-### Deleting a Device Profile
-
-1. Select the device
-2. Click the **trash icon** next to the profile status
-3. The profile is deleted (your current EQ settings remain)
-
-### Example Use Cases
-
-| Device | Typical Profile |
-|--------|-----------------|
-| AirPods Pro | Slight bass boost to compensate for seal |
-| MacBook Speakers | Bass boost + treble lift for small drivers |
-| Studio Monitors | Flat or subtle adjustments |
-| HDMI TV | Vocal boost for dialog clarity |
-| Scarlett + Headphones | Flat reference sound |
-
----
-
-## HDMI Volume Control
-
-macOS disables hardware volume control for HDMI audio outputs (TVs, monitors). SoundMax solves this with a software volume slider.
-
-### When It Appears
-
-The volume slider automatically appears when:
-- Your output device is connected via HDMI or DisplayPort
-- The device doesn't have hardware volume control
-
-### Using the Volume Slider
-
-- Drag the slider to adjust volume (0-100%)
-- Volume setting is saved as part of your device profile
-- Works independently of the EQ on/off toggle
-
----
-
-## Tips & Best Practices
-
-### Getting the Best Sound
-
-1. **Start with a preset** that matches your music genre
-2. **Make small adjustments** (±3dB) rather than extreme boosts
-3. **Cut before boosting** - reducing problem frequencies often sounds better than boosting others
-4. **Use the bypass toggle** to compare your EQ to the original sound
-
-### Common EQ Adjustments
-
-| Problem | Solution |
-|---------|----------|
-| Muddy/boomy sound | Cut 125-250 Hz |
-| Thin/weak bass | Boost 64-125 Hz |
-| Harsh/fatiguing | Cut 2-4 kHz |
-| Dull/muffled | Boost 4-8 kHz |
-| Sibilant vocals | Cut 4-8 kHz |
-| No "air" or sparkle | Boost 12-16 kHz |
-
-### System Integration
-
-- **Launch at Login**: Enable this to have SoundMax ready whenever you start your Mac
-- **Menu Bar Access**: SoundMax lives in your menu bar for quick access without cluttering your Dock
-
----
-
-## Troubleshooting
-
-### No Sound at All
-
-1. **Check system output**: System Settings → Sound → Output should be "BlackHole 2ch"
-2. **Check SoundMax status**: Should show green "Running" indicator
-3. **Check output device**: Make sure your actual speakers are selected in SoundMax
-4. **Restart audio**: Click Stop, wait a moment, click Start
-
-### Sound Only From Some Apps
-
-Some apps have their own audio output settings:
-- **Spotify**: Settings → Playback → Output device
-- **Zoom**: Settings → Audio → Speaker
-- **Chrome**: Usually follows system default
-
-Set these apps to use "System Default" or "BlackHole 2ch".
-
-### Crackling or Distorted Audio
-
-1. **Lower the EQ gains** - excessive boosting causes clipping
-2. **Reduce software volume** if using HDMI
-3. **Close other audio apps** that might conflict
-4. **Check sample rates** in Audio MIDI Setup (both devices should match)
-
-### App Won't Open
-
-If macOS blocks SoundMax:
-1. Right-click the app → **Open** → **Open**
-2. Or: System Settings → Privacy & Security → **Open Anyway**
-
-### Microphone Permission Denied
-
-If you accidentally denied microphone access:
-1. Open **System Settings** → **Privacy & Security** → **Microphone**
-2. Find SoundMax and enable it
-3. Restart SoundMax
-
-### EQ Not Affecting Sound
-
-1. Check the **EQ toggle** is enabled (switch should be ON)
-2. Check you're not on the **Flat** preset (all bands at 0dB)
-3. Make sure audio is flowing (status should be "Running")
-
----
-
-## FAQ
-
-**Q: Why does SoundMax need microphone permission?**
-A: macOS treats any audio input as "microphone access" - SoundMax needs this to capture audio from BlackHole for processing.
-
-**Q: Will SoundMax affect call audio in Zoom/Teams/FaceTime?**
-A: Only if those apps are set to output through BlackHole. For calls, it's usually better to set them to output directly to your speakers.
-
-**Q: Can I use SoundMax with AirPlay?**
-A: Yes! Select your AirPlay device as the output in SoundMax.
-
-**Q: Does SoundMax work with Bluetooth headphones?**
-A: Yes, select your Bluetooth headphones as the output device.
-
-**Q: How much CPU does SoundMax use?**
-A: Very little - typically less than 1% on Apple Silicon Macs.
-
-**Q: Can I use SoundMax with other audio apps like Logic Pro?**
-A: Professional audio apps typically have their own audio routing. You can use SoundMax alongside them, but you may want to route the DAW directly to your interface, not through BlackHole.
-
-**Q: What's the audio latency?**
-A: Minimal - typically under 10ms, imperceptible for music listening. For recording or live monitoring, use your audio interface directly.
-
-**Q: How do I completely uninstall SoundMax?**
-A:
-1. Quit SoundMax
-2. Delete from Applications
-3. Optionally remove BlackHole: `brew uninstall blackhole-2ch`
-4. Reset system audio output to your speakers
-
----
-
-## Need Help?
-
-- **GitHub Issues**: [Report a bug or request a feature](https://github.com/snap-sites/SoundMax/issues)
-- **README**: [Technical documentation](https://github.com/snap-sites/SoundMax#readme)
-
----
-
-*SoundMax is free, open-source software released under the MIT License.*

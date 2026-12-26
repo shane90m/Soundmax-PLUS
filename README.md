@@ -8,7 +8,7 @@ A little warmth can give an acoustic guitar more body. On a club track, that sam
 
 The goal is **playback tuned to your taste**. This beta takes the first step by learning individual recordings. Learning which sound you personally prefer comes next.
 
-**[Download the latest beta for Mac](https://github.com/shane90m/Sonoir/releases)** · Sonoir was previously called SoundMax+. The 16.4 installer still uses the original name and sliders icon. Quit the old app before opening Sonoir.
+**[Beta downloads for Mac](https://github.com/shane90m/Sonoir/releases)** · Sonoir was previously called SoundMax+. The 16.4 installer uses the original name and sliders icon. The S icon appears from 16.4.1. Quit the old app before opening Sonoir.
 
 ## Get started
 

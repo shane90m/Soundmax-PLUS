@@ -1,4 +1,4 @@
-name: SoundMax
+name: Sonoir
 options:
   bundleIdPrefix: com.yourname
   deploymentTarget:
@@ -6,23 +6,23 @@ options:
   xcodeVersion: "15.0"
 
 targets:
-  SoundMax:
+  Sonoir:
     type: application
     platform: macOS
     sources:
-      - SoundMax
+      - Sonoir
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.yourname.SoundMax
-        PRODUCT_NAME: SoundMax
+        PRODUCT_NAME: Sonoir
         MACOSX_DEPLOYMENT_TARGET: "13.0"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        INFOPLIST_FILE: SoundMax/Info.plist
-        CODE_SIGN_ENTITLEMENTS: SoundMax/SoundMax.entitlements
+        INFOPLIST_FILE: Sonoir/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Sonoir/Sonoir.entitlements
         SWIFT_VERSION: "5.9"
         ENABLE_HARDENED_RUNTIME: NO
         CODE_SIGN_IDENTITY: "-"
     info:
-      path: SoundMax/Info.plist
+      path: Sonoir/Info.plist
     entitlements:
-      path: SoundMax/SoundMax.entitlements
+      path: Sonoir/Sonoir.entitlements
