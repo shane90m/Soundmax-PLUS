@@ -163,7 +163,7 @@ class AudioEngine: ObservableObject {
         guard native && isRunning else {return true}
         let alert=NSAlert()
         alert.messageText="Pause playback before releasing system audio"
-        alert.informativeText="SoundMax volume, mute and limiting will stop. The monitor may play at its full hardware setting."
+        alert.informativeText="Sonoir volume, mute and limiting will stop. The monitor may play at its full hardware setting."
         alert.addButton(withTitle:"Keep processing")
         alert.addButton(withTitle:"Continue")
         return alert.runModal() == .alertSecondButtonReturn
@@ -860,7 +860,7 @@ extension AudioEngine {
             return
         }
 
-        NSLog("SoundMax: restarting audio (%@)", reason)
+        NSLog("Sonoir: restarting audio (%@)", reason)
         stopEngine()
         selectedInputDeviceID = inputID
         if selectedOutputDeviceID != outputID || outputDeviceUID == nil {

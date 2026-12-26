@@ -75,11 +75,11 @@ struct ContentView: View {
 
     private var header: some View {
         HStack(spacing: 10) {
-            Image(systemName: "slider.horizontal.3")
+            Image("SonoirMenu").renderingMode(.template)
                 .font(.system(size: 17))
                 .accessibilityHidden(true)
 
-            Text("SoundMax")
+            Text("Sonoir")
                 .font(.system(size: 15, weight: .semibold))
                 .popover(isPresented: $ui.showingHelp) {
                     helpView
@@ -102,7 +102,7 @@ struct ContentView: View {
     }
 
     private func gearItems() -> [PopupItem] {
-        let host=SoundMaxApp.shared
+        let host=SonoirApp.shared
         var items=[PopupItem(title:"Settings…"){host.preferences()},.separator,
                    PopupItem(title:"Launch at login",checked:launchAtLogin.isEnabled){launchAtLogin.isEnabled.toggle()}]
         if audioEngine.native && audioEngine.outputDeviceUID != nil {
@@ -115,7 +115,7 @@ struct ContentView: View {
         items.append(PopupItem(title:"Audio diagnostics…"){host.open("Diagnostics")})
         items.append(.separator)
         items.append(PopupItem(title:"Help"){ui.showingHelp=true})
-        items.append(PopupItem(title:"Quit SoundMax"){host.quit()})
+        items.append(PopupItem(title:"Quit Sonoir"){host.quit()})
         return items
     }
 

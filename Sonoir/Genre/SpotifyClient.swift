@@ -145,8 +145,8 @@ final class SpotifyClient {
                     let ok = code != nil && state == expectedState
 
                     let body = ok
-                        ? "<html><body><h2>Authorisation received.</h2><p>Check SoundMax for connection status.</p></body></html>"
-                        : "<html><body style='font-family:-apple-system;padding:40px'><h2>Spotify sign-in didn't complete.</h2><p>Go back to SoundMax and try again.</p></body></html>"
+                        ? "<html><body><h2>Authorisation received.</h2><p>Check Sonoir for connection status.</p></body></html>"
+                        : "<html><body style='font-family:-apple-system;padding:40px'><h2>Spotify sign-in didn't complete.</h2><p>Go back to Sonoir and try again.</p></body></html>"
                     let response = "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: \(body.utf8.count)\r\nConnection: close\r\n\r\n" + body
                     connection.send(content: Data(response.utf8), completion: .contentProcessed { _ in
                         connection.cancel()

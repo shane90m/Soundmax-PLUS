@@ -65,7 +65,7 @@ struct GenreSettingsView: View {
             Text("ListenBrainz (genre for mixed playlists)").font(.headline)
             SecureField("User token", text: $router.listenBrainzToken)
                 .textFieldStyle(.roundedBorder)
-            Text("Free: sign in at listenbrainz.org, then copy the token from Settings. Without it, SoundMax falls back to artist-only genres from MusicBrainz.")
+            Text("Free: sign in at listenbrainz.org, then copy the token from Settings. Without it, Sonoir falls back to artist-only genres from MusicBrainz.")
                 .font(.caption)
                 .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)

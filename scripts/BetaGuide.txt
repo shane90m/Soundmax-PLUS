@@ -1,7 +1,7 @@
-SoundMax Beta 16.4   •   Apple silicon and Intel
+Sonoir Beta 16.4.1   •   Apple silicon and Intel
 
-1. Drag SoundMax Beta into Applications. Eject the disk image. Quit other copies of SoundMax.
-2. Open SoundMax Beta from Applications. This private beta is ad hoc signed and has not been notarised by Apple. Only proceed if you trust the source. If macOS cannot verify the developer, look in System Settings → Privacy & Security for Open Anyway after trying to open it. If blocked by your Mac's policy, stop.
+1. Drag Sonoir Beta into Applications. Eject the disk image. Quit SoundMax and any other copies of Sonoir.
+2. Open Sonoir Beta from Applications. This private beta is ad hoc signed and has not been notarised by Apple. Only proceed if you trust the source. If macOS cannot verify the developer, look in System Settings → Privacy & Security for Open Anyway after trying to open it. If blocked by your Mac's policy, stop.
 3. Pause music and choose a comfortable output level on your hardware. Choose your speakers in Mac Sound settings. On macOS 14.4 or newer, click Start processing and allow system audio capture. Relaunch if prompted. On 13 through 14.3 you also need BlackHole 2ch installed and audio input permission.
 4. Play a new song in the Apple Music desktop app. If the title is missing or you want cover art, select Settings → Accounts → Read Music details and artwork, then allow Automation for Music. Artwork availability varies. No developer accounts or API keys are required.
 5. Left-click the sliders in the menu bar for EQ, right-click for Settings and Quit. Volume keys are optional. Enable them under Audio if available. Diagnostics shows permission and engine status.

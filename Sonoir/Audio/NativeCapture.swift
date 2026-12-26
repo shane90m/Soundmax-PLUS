@@ -16,14 +16,14 @@ final class NativeCapture {
             mScope:kAudioObjectPropertyScopeGlobal,mElement:kAudioObjectPropertyElementMain)
         var pid = getpid(), own: UInt32 = 0, size: UInt32 = 4
         try check(AudioObjectGetPropertyData(AudioObjectID(kAudioObjectSystemObject),&address,4,&pid,&size,&own),"process lookup")
-        guard own != 0 else { throw NSError(domain:"SoundMax",code:-1,userInfo:[NSLocalizedDescriptionKey:"Cannot exclude SoundMax from capture"]) }
+        guard own != 0 else { throw NSError(domain:"Sonoir",code:-1,userInfo:[NSLocalizedDescriptionKey:"Cannot exclude Sonoir from capture"]) }
         let description = CATapDescription(stereoGlobalTapButExcludeProcesses:[own])
-        description.name = "SoundMax system audio"
+        description.name = "Sonoir system audio"
         description.isPrivate = true
         description.muteBehavior = .mutedWhenTapped
         try check(AudioHardwareCreateProcessTap(description,&tap),"check system audio recording permission")
         let spec: [String:Any] = [
-            kAudioAggregateDeviceNameKey:"SoundMax private tap",
+            kAudioAggregateDeviceNameKey:"Sonoir private tap",
             kAudioAggregateDeviceUIDKey:UUID().uuidString,
             kAudioAggregateDeviceIsPrivateKey:true,
             kAudioAggregateDeviceTapAutoStartKey:true,

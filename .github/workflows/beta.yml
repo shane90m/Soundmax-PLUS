@@ -1,4 +1,4 @@
-name: Prepare 16.4 beta
+name: Prepare 16.4.1 beta
 on:
   workflow_dispatch:
 permissions:
@@ -21,5 +21,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          shasum -a 256 SoundMax-16.4-Beta.dmg > SHA256SUMS.txt
-          gh release create v16.4-beta SoundMax-16.4-Beta.dmg SHA256SUMS.txt --target "$GITHUB_SHA" --draft --prerelease --title "SoundMax+ 16.4 beta" --notes-file CHANGELOG-16.4.md
+          shasum -a 256 Sonoir-16.4.1-Beta.dmg > SHA256SUMS.txt
+          gh release create v16.4.1-beta Sonoir-16.4.1-Beta.dmg SHA256SUMS.txt --target "$GITHUB_SHA" --draft --prerelease --title "Sonoir 16.4.1 beta" --notes-file CHANGELOG-16.4.1.md

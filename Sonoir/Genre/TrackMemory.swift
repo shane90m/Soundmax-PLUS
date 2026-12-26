@@ -1,6 +1,6 @@
 import Foundation
 
-/// Remembers what SoundMax worked out for each Spotify track, so a replayed song gets its
+/// Remembers what Sonoir worked out for each Spotify track, so a replayed song gets its
 /// finished EQ straight away and genre lookups survive restarts.
 /// Stored as one small JSON file (about 150 bytes per track, so 10,000 tracks is ~1.5 MB).
 final class TrackMemory {
@@ -183,7 +183,7 @@ final class TrackMemory {
         do { try JSONEncoder().encode(snapshot).write(to: url, options: .atomic) }
         catch {
             lock.lock(); dirty = true; lock.unlock()
-            NSLog("SoundMax: could not save track memory")
+            NSLog("Sonoir: could not save track memory")
         }
     }
 }

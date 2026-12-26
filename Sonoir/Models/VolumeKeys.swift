@@ -142,7 +142,7 @@ final class VolumeKeys {
             window.contentView = label
         }
         let percent = Int((value*100).rounded())
-        (window.contentView as? NSTextField)?.stringValue = "\nSoundMax   " + (percent == 0 ? "Muted" : "\(percent)%")
+        (window.contentView as? NSTextField)?.stringValue = "\nSonoir   " + (percent == 0 ? "Muted" : "\(percent)%")
         window.setFrameOrigin(NSPoint(x:screen.visibleFrame.midX-100,y:screen.visibleFrame.minY+76))
         window.orderFrontRegardless()
         hide?.invalidate()

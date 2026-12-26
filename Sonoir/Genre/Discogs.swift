@@ -4,7 +4,7 @@ import Foundation
 /// Discogs tags releases with detailed styles ("Deep House", "Tech House", "Progressive House"),
 /// which covers niche electronic music that ListenBrainz and MusicBrainz have no tags for.
 enum Discogs {
-    private static let userAgent = "SoundMax/1.2 ( personal EQ app )"
+    private static let userAgent = "Sonoir/1.2 ( personal EQ app )"
     private static var cache: [String: [String]] = [:]
     private static let lock = NSLock()
 

@@ -15,19 +15,19 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>16.4</string>
+	<string>16.4.1</string>
 	<key>CFBundleVersion</key>
-	<string>1640</string>
+	<string>1641</string>
 	<key>LSMinimumSystemVersion</key><string>13.0</string>
     <key>LSUIElement</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>SoundMax needs audio input access to capture audio from BlackHole for EQ processing.</string>
+	<string>Sonoir needs audio input access to capture audio from BlackHole for EQ processing.</string>
     <key>NSAudioCaptureUsageDescription</key>
-    <string>SoundMax processes system sound locally to apply EQ without BlackHole.</string>
+    <string>Sonoir processes system sound locally to apply EQ without BlackHole.</string>
     <key>NSAppleEventsUsageDescription</key>
     <string>Read the current song and album artwork from Music for automatic EQ.</string>
-    <key>CFBundleIconFile</key><string>SoundMax.icns</string>
+    <key>CFBundleIconFile</key><string>Sonoir.icns</string>
 </dict>
 </plist>
 

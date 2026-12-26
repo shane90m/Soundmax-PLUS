@@ -19,8 +19,8 @@ struct PlayerViewport:View {
 }
 
 @main
-final class SoundMaxApp:NSObject, NSApplicationDelegate {
-    static let shared=SoundMaxApp()
+final class SonoirApp:NSObject, NSApplicationDelegate {
+    static let shared=SonoirApp()
     static func main(){
         let app=NSApplication.shared
         app.delegate=shared
@@ -59,8 +59,8 @@ final class SoundMaxApp:NSObject, NSApplicationDelegate {
         let bar=NSMenu()
         let appMenu=NSMenu()
         appMenu.addItem(withTitle:"Settings…",action:#selector(preferences),keyEquivalent:",").target=self
-        appMenu.addItem(withTitle:"Quit SoundMax",action:#selector(quit),keyEquivalent:"q").target=self
-        bar.addItem(withTitle:"SoundMax",action:nil,keyEquivalent:"").submenu=appMenu
+        appMenu.addItem(withTitle:"Quit Sonoir",action:#selector(quit),keyEquivalent:"q").target=self
+        bar.addItem(withTitle:"Sonoir",action:nil,keyEquivalent:"").submenu=appMenu
         let edit=NSMenu(title:"Edit")
         for (name,key,action) in [("Cut","x","cut:"),("Copy","c","copy:"),("Paste","v","paste:"),("Select All","a","selectAll:")] {
             edit.addItem(withTitle:name,action:NSSelectorFromString(action),keyEquivalent:key)
@@ -69,7 +69,9 @@ final class SoundMaxApp:NSObject, NSApplicationDelegate {
         NSApp.mainMenu=bar
         item=NSStatusBar.system.statusItem(withLength:NSStatusItem.squareLength)
         guard let b=item.button else {return}
-        b.image=NSImage(systemSymbolName:"slider.horizontal.3",accessibilityDescription:"SoundMax")
+        b.image=NSImage(named:"SonoirMenu")
+        b.image?.isTemplate=true
+        b.setAccessibilityLabel("Sonoir")
         b.target=self; b.action=#selector(click)
         b.sendAction(on:[.leftMouseUp,.rightMouseUp])
         panel.level = .popUpMenu
@@ -114,12 +116,12 @@ final class SoundMaxApp:NSObject, NSApplicationDelegate {
             func add(_ title:String,_ action:Selector,_ key:String=""){
                 m.addItem(withTitle:title,action:action,keyEquivalent:key).target=self
             }
-            add("Open SoundMax",#selector(showPanel))
+            add("Open Sonoir",#selector(showPanel))
             add("Auto EQ",#selector(autoEQ));m.items.last?.state=router.enabled ? .on:.off
             if engine.isRunning && engine.outputDeviceNeedsVolumeControl {add(model.volume==0 ? "Unmute":"Mute",#selector(mute))}
             add(engine.isRunning ? "Stop processing":"Start processing",#selector(process))
             m.addItem(.separator());add("Settings…",#selector(preferences),",")
-            add("Quit SoundMax",#selector(quit),"q")
+            add("Quit Sonoir",#selector(quit),"q")
             m.popUp(positioning:nil,at:NSPoint(x:0,y:b.bounds.minY),in:b)
         } else if panel.isVisible {dismissPlayer()} else {showPanel()}
     }
@@ -152,7 +154,7 @@ final class SoundMaxApp:NSObject, NSApplicationDelegate {
         dismissPlayer()
         let w=settings ?? NSWindow(contentRect:NSRect(x:0,y:0,width:680,height:540),styleMask:[.titled,.closable,.miniaturizable],backing:.buffered,defer:false)
         w.isReleasedWhenClosed=false
-        w.title="SoundMax Settings"
+        w.title="Sonoir Settings"
         w.contentView=NSHostingView(rootView:Preferences(selection:Page(page)).environmentObject(engine).environmentObject(router).environmentObject(model).environmentObject(login))
         if settings==nil {w.center()}
         settings=w;NSApp.activate(ignoringOtherApps:true);w.makeKeyAndOrderFront(nil)

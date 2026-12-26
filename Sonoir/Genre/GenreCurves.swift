@@ -113,7 +113,7 @@ enum GenreRules {
 /// Genre lookup via ListenBrainz (free account; needs your user token from listenbrainz.org/settings).
 /// Finds the exact recording, then combines its tags with the album's and the artist's.
 enum ListenBrainz {
-    private static let userAgent = "SoundMax/1.1 ( personal EQ app )"
+    private static let userAgent = "Sonoir/1.1 ( personal EQ app )"
     private static var cache: [String: [String]] = [:]
     private static let lock = NSLock()
 
@@ -150,7 +150,7 @@ enum ListenBrainz {
         guard let result = try? await URLSession.shared.data(for: request) else { return nil }
         let status = (result.1 as? HTTPURLResponse)?.statusCode ?? 0
         if status != 200 {
-            NSLog("SoundMax: ListenBrainz HTTP %ld", status)
+            NSLog("Sonoir: ListenBrainz HTTP %ld", status)
             return nil
         }
         return result.0
@@ -206,7 +206,7 @@ enum ListenBrainz {
 /// Genre lookup via MusicBrainz (free, no account or key). Results are cached per artist.
 /// MusicBrainz asks for at most ~1 request per second and a descriptive User-Agent.
 enum MusicBrainz {
-    private static let userAgent = "SoundMax/1.1 ( personal EQ app )"
+    private static let userAgent = "Sonoir/1.1 ( personal EQ app )"
     private static var cache: [String: [String]] = [:]
     private static let lock = NSLock()
 

@@ -1,5 +1,5 @@
 // Offline only. No audio device is opened.
-#include "../SoundMax/Audio/Render.c"
+#include "../Sonoir/Audio/Render.c"
 #include <assert.h>
 #include <stdio.h>
 #include <pthread.h>

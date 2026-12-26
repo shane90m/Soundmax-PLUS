@@ -19,7 +19,7 @@ struct Preferences:View {
                     }.buttonStyle(.plain)
                 }
                 Spacer()
-                Text("SoundMax 16.4 beta").foregroundStyle(.secondary).font(.caption)
+                Text("Sonoir 16.4.1 beta").foregroundStyle(.secondary).font(.caption)
             }.padding(14).frame(width:175).background(.bar)
             Divider()
             VStack(alignment:.leading,spacing:16) {
@@ -104,7 +104,7 @@ struct Preferences:View {
         case "Accounts":
             Text("Apple Music").font(.headline)
             Toggle("Read Music details and artwork",isOn:$r.musicDetails)
-            Text("Play a song in the Mac Music app. Allow Automation if prompted. Without permission, SoundMax relies on playback notifications.")
+            Text("Play a song in the Mac Music app. Allow Automation if prompted. Without permission, Sonoir relies on playback notifications.")
             Text(r.musicStatus)
             #if !PUBLIC_RELEASE
             GenreSettingsView()
@@ -139,9 +139,9 @@ struct Preferences:View {
             #endif
             Button("Save technical report…"){
                 let panel=NSSavePanel()
-                panel.nameFieldStringValue="SoundMax-report.txt"
+                panel.nameFieldStringValue="Sonoir-report.txt"
                 if panel.runModal() == .OK,let url=panel.url {
-                    let rows=["SoundMax 16.4",ProcessInfo.processInfo.operatingSystemVersionString,e.native ? "Native":"Virtual input",e.isRunning ? "Active":"Stopped"]+e.audioDiagnostics
+                    let rows=["Sonoir 16.4.1",ProcessInfo.processInfo.operatingSystemVersionString,e.native ? "Native":"Virtual input",e.isRunning ? "Active":"Stopped"]+e.audioDiagnostics
                     do {try rows.joined(separator:"\n").write(to:url,atomically:true,encoding:.utf8)}
                     catch {NSAlert(error:error).runModal()}
                 }
